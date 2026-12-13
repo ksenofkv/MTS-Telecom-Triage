@@ -1,0 +1,25 @@
+﻿query,abstained,reason,chosen,answer
+Can I pick up my birthday cake a day early?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Does the public library take donations of old cookbooks?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+I left my coat at the art museum. Who should I ask?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Do you sharpen ice skates while I wait?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+What time does the farmers market close on Sundays?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Are strollers allowed inside the aquarium?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Can your tailor let out the waist on these trousers?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+What paperwork do I need to adopt a shelter cat?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Do these hiking boots come in a wide fit?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Could you move my haircut to Friday morning?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Where do I collect my pottery after it's fired?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+When should I prune my blueberry bushes?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+I entered the wrong PIN three times and my debit card is blocked.,False,ok,KB-ACC-03,Thanks for contacting support. Please use the official account recovery process. We can help you with the verification steps.
+How do I activate the yeast in my bread kit?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Can I downgrade my meal kit plan to two dinners a week?,True,no_domain,,I need more information to confirm the right procedure. A support specialist should review this request.
+Why is there a second service charge on my electricity bill?,False,ok,KB-BILL-01,Thanks for contacting support. Which charge and billing date appear on your itemized bill? We can check whether an add-on or roaming charge applies.
+Does my car warranty cover a cracked windshield?,True,no_domain,,I need more information to confirm the right procedure. A support specialist should review this request.
+Can I transfer my season tickets to another fan?,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+My dishwasher keeps showing a water connection error.,True,topic_conflict,,I need more information to confirm the right procedure. A support specialist should review this request.
+How do I cancel the auto-renewal on my magazine subscription?,True,no_domain,,I need more information to confirm the right procedure. A support specialist should review this request.
+My guitar pedal cuts out the signal to my amp.,True,low_score,,I need more information to confirm the right procedure. A support specialist should review this request.
+Can I get a refund for the balance on my laundry card?,True,no_domain,,I need more information to confirm the right procedure. A support specialist should review this request.
+I'm locked out of my Airbnb host account.,True,topic_conflict,,I need more information to confirm the right procedure. A support specialist should review this request.
+How do I reset the access code on my garage door keypad?,True,topic_conflict,,I need more information to confirm the right procedure. A support specialist should review this request.

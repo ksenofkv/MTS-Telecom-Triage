@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv*/
+artifacts/
+data/
+telecom_200k.csv
+*.safetensors
+*.pt
+*.npz
+manual_review.csv
+.env

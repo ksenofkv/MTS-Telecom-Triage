@@ -1,0 +1,579 @@
+[
+  {
+    "id": "KB-NET-01",
+    "title": "No service or signal loss",
+    "intents": [
+      "network_issue"
+    ],
+    "symptoms": "No bars, 'No Service', cannot make calls or use data.",
+    "steps": [
+      "Toggle Airplane Mode on and off to force a fresh network attach.",
+      "Restart the device and reseat the SIM card.",
+      "Check the operator coverage map for a known outage in the area.",
+      "Move to a different location or near a window and retry.",
+      "Test the SIM in another compatible device if available."
+    ],
+    "escalation": "If an area outage is confirmed or the SIM works in another device, escalate to network operations.",
+    "keywords": "no service no signal outage dropped calls coverage reception",
+    "client_text": "Please switch airplane mode on and off, then restart your phone. Does the signal return?",
+    "route": "Сеть и покрытие"
+  },
+  {
+    "id": "KB-NET-02",
+    "title": "Dropped calls and poor call quality",
+    "intents": [
+      "network_issue"
+    ],
+    "symptoms": "Calls drop mid-conversation, choppy audio, missed calls.",
+    "steps": [
+      "Check signal strength and switch between Wi-Fi calling and mobile network.",
+      "Restart the phone and update the carrier settings.",
+      "Reset network settings (this clears saved Wi-Fi/Bluetooth).",
+      "Test in another location to rule out local congestion."
+    ],
+    "escalation": "If drops persist across locations and devices, open a network quality ticket.",
+    "keywords": "dropped calls call quality reception choppy audio",
+    "client_text": "Please check signal strength and compare Wi-Fi calling with mobile calls. Do calls drop at another location too?",
+    "route": "Сеть и покрытие"
+  },
+  {
+    "id": "KB-NET-03",
+    "title": "Coverage and dead zone investigation",
+    "intents": [
+      "network_issue"
+    ],
+    "symptoms": "Weak coverage at home/office, frequent dead zones.",
+    "steps": [
+      "Confirm the exact address and rooms affected.",
+      "Check the coverage map and known site maintenance.",
+      "Enable Wi-Fi calling for calls inside weak-coverage areas.",
+      "Offer a signal booster or femtocell where supported."
+    ],
+    "escalation": "Escalate to radio planning when a persistent dead zone is confirmed.",
+    "keywords": "coverage dead zone weak signal booster femtocell",
+    "client_text": "Does the issue occur indoors only? Please check coverage for the affected area.",
+    "route": "Сеть и покрытие"
+  },
+  {
+    "id": "KB-DATA-01",
+    "title": "Data limit exceeded / overage",
+    "intents": [
+      "data_usage"
+    ],
+    "symptoms": "Notifications about data limit, unexpected overage charges.",
+    "steps": [
+      "Review current usage and billing cycle dates in the app.",
+      "Identify top data-consuming apps and restrict background data.",
+      "Check whether a data cap or throttling threshold applies.",
+      "Offer a data add-on or a higher-tier plan if usage is consistently high."
+    ],
+    "escalation": "If usage is inconsistent with activity, escalate to billing review.",
+    "keywords": "data usage overage data cap limit add-on background data",
+    "client_text": "Please check your usage and billing cycle in the app. Which apps used the most data?",
+    "route": "Мобильный интернет"
+  },
+  {
+    "id": "KB-DATA-02",
+    "title": "Slow data speeds / throttling",
+    "intents": [
+      "data_usage"
+    ],
+    "symptoms": "Reduced speeds after a threshold, slow browsing and video.",
+    "steps": [
+      "Run a speed test on mobile data and on Wi-Fi for comparison.",
+      "Check whether the plan throttles after a usage threshold.",
+      "Toggle Airplane Mode and restart the device.",
+      "Verify APN settings with the support baseline."
+    ],
+    "escalation": "If speeds are slow below threshold with good signal, open a performance ticket.",
+    "keywords": "slow data throttling speed test apn",
+    "client_text": "Please compare speeds on mobile data and Wi-Fi. Have you reached your plan’s data threshold?",
+    "route": "Мобильный интернет"
+  },
+  {
+    "id": "KB-DATA-03",
+    "title": "Data usage tracking and rollover",
+    "intents": [
+      "data_usage"
+    ],
+    "symptoms": "Usage not updating, rollover not applied.",
+    "steps": [
+      "Refresh the usage dashboard and confirm the cycle date.",
+      "Compare device-level usage with the operator dashboard.",
+      "Verify rollover eligibility and expiry terms.",
+      "Open a usage-investigation request if numbers diverge."
+    ],
+    "escalation": "Escalate discrepancies to billing/usage operations.",
+    "keywords": "data usage tracking rollover cycle",
+    "client_text": "Please refresh the usage dashboard and check the cycle date. Does usage match the counter on your device?",
+    "route": "Мобильный интернет"
+  },
+  {
+    "id": "KB-BILL-01",
+    "title": "Unexpected charge on bill",
+    "intents": [
+      "billing_payment"
+    ],
+    "symptoms": "Unrecognized charge, higher-than-usual bill.",
+    "steps": [
+      "Pull the itemized bill and identify the charge source/date.",
+      "Check for prorations, add-ons, third-party services, or roaming.",
+      "Explain the charge to the customer in plain language.",
+      "If unauthorized, open a dispute and add a service block."
+    ],
+    "escalation": "Escalate suspected fraud to the fraud team and suspend risky services.",
+    "keywords": "bill charge overcharge invoice itemized dispute",
+    "client_text": "Which charge and billing date appear on your itemized bill? We can check whether an add-on or roaming charge applies.",
+    "route": "Расчёты и платежи"
+  },
+  {
+    "id": "KB-BILL-02",
+    "title": "Refund and bill credit",
+    "intents": [
+      "billing_payment"
+    ],
+    "symptoms": "Request for refund or credit after an error.",
+    "steps": [
+      "Confirm the error and the affected billing period.",
+      "Calculate the correct credit amount.",
+      "Apply the credit or submit a refund request per policy.",
+      "Confirm the credit appears on the next bill."
+    ],
+    "escalation": "Escalate refunds above the agent limit to billing supervisor.",
+    "keywords": "refund credit billing error compensation",
+    "client_text": "Which billing period and charge should we check? We need to confirm the error before reviewing a refund.",
+    "route": "Расчёты и платежи"
+  },
+  {
+    "id": "KB-BILL-03",
+    "title": "Payment and past-due balance",
+    "intents": [
+      "billing_payment"
+    ],
+    "symptoms": "Past-due balance, payment failed, service restriction.",
+    "steps": [
+      "Verify the amount due and the due date.",
+      "Offer payment methods and a payment arrangement if eligible.",
+      "Confirm that the payment posted and remove any restriction.",
+      "Send a confirmation and set up autopay if requested."
+    ],
+    "escalation": "Escalate repeated payment failures to collections workflow.",
+    "keywords": "payment past due balance autopay arrangement",
+    "client_text": "Please check the amount due and the due date. We can review the available payment options.",
+    "route": "Расчёты и платежи"
+  },
+  {
+    "id": "KB-ACC-01",
+    "title": "SIM activation, replacement and porting",
+    "intents": [
+      "account_sim"
+    ],
+    "symptoms": "New SIM not active, number porting pending.",
+    "steps": [
+      "Verify identity and the SIM serial number.",
+      "Confirm the SIM is activated and paired with the correct line.",
+      "For porting, check the port request status and window.",
+      "Restart the device and confirm service."
+    ],
+    "escalation": "Escalate stuck ports to the number-portability team.",
+    "keywords": "sim activation replacement port number porting",
+    "client_text": "Is this a new SIM or a number transfer? We can check the activation or transfer status through verified support.",
+    "route": "Аккаунт и SIM"
+  },
+  {
+    "id": "KB-ACC-02",
+    "title": "Lost or stolen device — suspend service",
+    "intents": [
+      "account_sim"
+    ],
+    "symptoms": "Lost/stolen phone, need to block the line and SIM.",
+    "steps": [
+      "Verify the account holder identity.",
+      "Suspend the line and block the SIM immediately.",
+      "Offer a replacement SIM and device-protection options.",
+      "Advise changing account passwords and PIN."
+    ],
+    "escalation": "Escalate suspected fraud or account takeover to security.",
+    "keywords": "lost stolen device suspend block sim replacement",
+    "client_text": "Please contact verified support immediately to request a line suspension and a replacement SIM.",
+    "route": "Аккаунт и SIM"
+  },
+  {
+    "id": "KB-ACC-03",
+    "title": "Account access, PIN and credentials",
+    "intents": [
+      "account_sim"
+    ],
+    "symptoms": "Locked out, forgotten PIN, cannot log in.",
+    "steps": [
+      "Verify identity using approved verification questions.",
+      "Reset the account PIN and unlock the account.",
+      "Guide the customer to reset the app password.",
+      "Recommend enabling two-factor authentication."
+    ],
+    "escalation": "If identity cannot be verified, route to secure verification.",
+    "keywords": "account access pin locked login password",
+    "client_text": "Please use the official account recovery process. We can help you with the verification steps.",
+    "route": "Аккаунт и SIM"
+  },
+  {
+    "id": "KB-ROAM-01",
+    "title": "Roaming activation",
+    "intents": [
+      "roaming_international"
+    ],
+    "symptoms": "Roaming not working, activation errors before travel.",
+    "steps": [
+      "Verify the plan includes roaming and the destination is covered.",
+      "Enable roaming in the device settings and mobile network menu.",
+      "Confirm the roaming add-on is active on the line.",
+      "Restart the device and manually select the local network."
+    ],
+    "escalation": "Escalate provisioning errors to roaming operations.",
+    "keywords": "roaming activate abroad international settings",
+    "client_text": "Please confirm your destination and check that roaming is included in your plan before enabling it.",
+    "route": "Роуминг"
+  },
+  {
+    "id": "KB-ROAM-02",
+    "title": "International plans and rates",
+    "intents": [
+      "roaming_international"
+    ],
+    "symptoms": "Need international calling/text/data options and rates.",
+    "steps": [
+      "Confirm destination, duration, and expected data usage.",
+      "Recommend a matching international plan or daily pass.",
+      "Explain calling/texting and data rates clearly.",
+      "Activate the plan before departure and confirm."
+    ],
+    "escalation": "Escalate for destinations without a standard plan.",
+    "keywords": "international plan rates calling texting data passport",
+    "client_text": "Which country are you visiting, for how long, and how much data do you expect to use?",
+    "route": "Роуминг"
+  },
+  {
+    "id": "KB-ROAM-03",
+    "title": "No data while abroad",
+    "intents": [
+      "roaming_international"
+    ],
+    "symptoms": "Abroad, mobile data not working despite roaming plan.",
+    "steps": [
+      "Confirm data roaming is enabled and the plan is active.",
+      "Check APN and select the local network manually.",
+      "Restart the device and retry a speed test.",
+      "Verify the data allowance and throttling rules."
+    ],
+    "escalation": "Escalate persistent no-data abroad to roaming support.",
+    "keywords": "abroad no data roaming apn local network",
+    "client_text": "Please check that roaming is active on your plan and phone. Restart your device and retry.",
+    "route": "Роуминг"
+  },
+  {
+    "id": "KB-PLAN-01",
+    "title": "Upgrade or downgrade plan",
+    "intents": [
+      "plan_changes"
+    ],
+    "symptoms": "Customer wants a different plan or data tier.",
+    "steps": [
+      "Review current plan, usage, and eligibility.",
+      "Compare target plans and explain proration and contract impact.",
+      "Confirm the effective date and any fees.",
+      "Apply the change and send confirmation."
+    ],
+    "escalation": "Escalate contract exceptions to retention.",
+    "keywords": "upgrade downgrade change plan tier proration",
+    "client_text": "Which plan would you like to change to? We can review eligibility and any prorated charges first.",
+    "route": "Изменение тарифа"
+  },
+  {
+    "id": "KB-PLAN-02",
+    "title": "Add or remove a line",
+    "intents": [
+      "plan_changes"
+    ],
+    "symptoms": "Add a family/team line or remove an existing line.",
+    "steps": [
+      "Verify account authority and eligibility.",
+      "Review plan limits and pricing for the additional line.",
+      "Add/remove the line and assign a number or SIM.",
+      "Confirm the new monthly total."
+    ],
+    "escalation": "Escalate line-limit exceptions to account management.",
+    "keywords": "add line remove line family shared plan",
+    "client_text": "Would you like to add or remove a line? We can review plan limits and pricing first.",
+    "route": "Изменение тарифа"
+  },
+  {
+    "id": "KB-PLAN-03",
+    "title": "Cancellation and retention",
+    "intents": [
+      "plan_changes"
+    ],
+    "symptoms": "Customer wants to cancel service or a plan component.",
+    "steps": [
+      "Understand the reason and confirm the cancellation scope.",
+      "Explain early-termination fees and final-bill effects.",
+      "Offer a retention option only if genuinely relevant.",
+      "Process the cancellation and send written confirmation."
+    ],
+    "escalation": "Escalate disputes about fees to retention supervisor.",
+    "keywords": "cancel cancellation terminate retention fee",
+    "client_text": "Which service would you like to cancel? We can review possible fees and final billing first.",
+    "route": "Изменение тарифа"
+  },
+  {
+    "id": "KB-DEV-01",
+    "title": "Cracked screen and repair",
+    "intents": [
+      "device_repair"
+    ],
+    "symptoms": "Cracked screen, touch issues, physical damage.",
+    "steps": [
+      "Confirm the device model and damage description.",
+      "Check warranty/insurance eligibility and deductibles.",
+      "Offer authorized repair options and turnaround time.",
+      "Create the repair or replacement order."
+    ],
+    "escalation": "Escalate disputed coverage to the protection-plan team.",
+    "keywords": "cracked screen repair damage touch warranty",
+    "client_text": "Which device model is affected? Please describe the damage so we can review repair options.",
+    "route": "Ремонт и страхование"
+  },
+  {
+    "id": "KB-DEV-02",
+    "title": "Device insurance claim",
+    "intents": [
+      "device_repair"
+    ],
+    "symptoms": "Damaged/lost device, customer wants to file a claim.",
+    "steps": [
+      "Verify the protection plan and claim eligibility.",
+      "Collect required evidence (photos, police report if stolen).",
+      "Explain deductible and replacement timeline.",
+      "Submit the claim and provide a reference number."
+    ],
+    "escalation": "Escalate denied claims to the insurance partner.",
+    "keywords": "insurance claim damaged lost device deductible replacement",
+    "client_text": "Please check your device protection plan. We can review claim eligibility, required evidence and the deductible.",
+    "route": "Ремонт и страхование"
+  },
+  {
+    "id": "KB-DEV-03",
+    "title": "Warranty replacement",
+    "intents": [
+      "device_repair"
+    ],
+    "symptoms": "Defective device within warranty, replacement requested.",
+    "steps": [
+      "Confirm purchase date and warranty coverage.",
+      "Run basic hardware diagnostics.",
+      "Offer replacement or repair under warranty.",
+      "Arrange shipping and return of the old device."
+    ],
+    "escalation": "Escalate out-of-warranty goodwill requests to a supervisor.",
+    "keywords": "warranty replacement defective device repair",
+    "client_text": "When did you buy the device? We can check the warranty and available repair or replacement options.",
+    "route": "Ремонт и страхование"
+  },
+  {
+    "id": "KB-SEC-01",
+    "title": "VPN connectivity issues",
+    "intents": [
+      "security_privacy"
+    ],
+    "symptoms": "VPN disconnects, cannot access sites, setup errors.",
+    "steps": [
+      "Verify VPN credentials and subscription status.",
+      "Restart the VPN client and device.",
+      "Switch protocol/server and retry.",
+      "Reinstall the VPN profile if errors persist."
+    ],
+    "escalation": "Escalate suspected account compromise to security.",
+    "keywords": "vpn connect disconnect privacy profile",
+    "client_text": "Please restart the VPN app and your device. Does the issue persist when you change servers?",
+    "route": "Безопасность аккаунта"
+  },
+  {
+    "id": "KB-SEC-02",
+    "title": "Fraud and suspicious activity",
+    "intents": [
+      "security_privacy"
+    ],
+    "symptoms": "Unrecognized charges, phishing texts, suspected takeover.",
+    "steps": [
+      "Secure the account and change the PIN/password.",
+      "Block the SIM/line if compromise is suspected.",
+      "Open a fraud case and freeze risky services.",
+      "Advise the customer not to share codes or PIN."
+    ],
+    "escalation": "Escalate confirmed fraud to the fraud investigation team.",
+    "keywords": "fraud suspicious phishing hacked account takeover",
+    "client_text": "Please contact verified support to secure your account. Do not share your PIN or verification codes.",
+    "route": "Безопасность аккаунта"
+  },
+  {
+    "id": "KB-SEC-03",
+    "title": "Data privacy and security settings",
+    "intents": [
+      "security_privacy"
+    ],
+    "symptoms": "Questions about data protection, privacy settings, permissions.",
+    "steps": [
+      "Explain what data the service collects and why.",
+      "Guide the customer through privacy/permission settings.",
+      "Disable unnecessary location/camera/microphone access.",
+      "Recommend strong authentication."
+    ],
+    "escalation": "Escalate formal data-protection requests to the DPO.",
+    "keywords": "privacy data security permissions settings",
+    "client_text": "Which privacy permission concerns you? Please review location, camera and microphone access in your settings.",
+    "route": "Безопасность аккаунта"
+  },
+  {
+    "id": "KB-SALES-01",
+    "title": "Plan recommendation",
+    "intents": [
+      "sales_inquiry"
+    ],
+    "symptoms": "Customer asks which plan fits their needs.",
+    "steps": [
+      "Ask about usage: data, calls, texts, number of lines.",
+      "Recommend 2-3 plans and explain trade-offs and price.",
+      "Summarize promotions and eligibility.",
+      "Offer to start the change if the customer agrees."
+    ],
+    "escalation": "Escalate custom business pricing to sales.",
+    "keywords": "plan recommendation pricing options promotions",
+    "client_text": "How many lines do you need, and how much mobile data do you usually use?",
+    "route": "Продажи"
+  },
+  {
+    "id": "KB-SALES-02",
+    "title": "Device purchase and recommendations",
+    "intents": [
+      "sales_inquiry"
+    ],
+    "symptoms": "Customer wants a new phone/device.",
+    "steps": [
+      "Clarify budget, OS preference, and key features.",
+      "Recommend 2-3 devices with pricing and trade-in options.",
+      "Explain financing and warranty.",
+      "Offer to place the order or check availability."
+    ],
+    "escalation": "Escalate stock or pricing exceptions to sales.",
+    "keywords": "device purchase phone recommendation pricing trade-in",
+    "client_text": "What is your budget, and which operating system and features do you prefer?",
+    "route": "Продажи"
+  },
+  {
+    "id": "KB-SALES-03",
+    "title": "Business plans and multi-line offers",
+    "intents": [
+      "sales_inquiry"
+    ],
+    "symptoms": "Business customer wants plans for a team.",
+    "steps": [
+      "Collect team size, usage, and management needs.",
+      "Recommend business plans and volume discounts.",
+      "Explain admin controls and billing.",
+      "Offer a quote and follow-up."
+    ],
+    "escalation": "Escalate large accounts to enterprise sales.",
+    "keywords": "business plan team multi-line discount enterprise",
+    "client_text": "How many people need lines? What are your usage and account management needs?",
+    "route": "Продажи"
+  },
+  {
+    "id": "KB-TECH-01",
+    "title": "Device will not turn on",
+    "intents": [
+      "technical_support"
+    ],
+    "symptoms": "Black screen, device does not boot.",
+    "steps": [
+      "Charge for 30 minutes with a known-good cable.",
+      "Force restart using the device-specific key combination.",
+      "Check for signs of liquid or physical damage.",
+      "Try a qualified power adapter and outlet."
+    ],
+    "escalation": "If it still will not boot, offer warranty repair/replacement.",
+    "keywords": "not turning on black screen boot charge restart",
+    "client_text": "Please try charging your device for 30 minutes with a working cable. Does the screen turn on?",
+    "route": "Техническая поддержка"
+  },
+  {
+    "id": "KB-TECH-02",
+    "title": "Bluetooth and pairing issues",
+    "intents": [
+      "technical_support"
+    ],
+    "symptoms": "Accessory will not pair, keeps disconnecting.",
+    "steps": [
+      "Toggle Bluetooth and remove the old pairing entry.",
+      "Put the accessory in pairing mode.",
+      "Restart both devices and pair again.",
+      "Test with another device to isolate the fault."
+    ],
+    "escalation": "Escalate a faulty accessory under warranty.",
+    "keywords": "bluetooth pairing connect disconnect accessory",
+    "client_text": "Please remove the old Bluetooth pairing and put the accessory in pairing mode. Try pairing again.",
+    "route": "Техническая поддержка"
+  },
+  {
+    "id": "KB-TECH-03",
+    "title": "App or service error",
+    "intents": [
+      "technical_support"
+    ],
+    "symptoms": "Error messages in an app or web service.",
+    "steps": [
+      "Capture the exact error text and timestamp.",
+      "Update the app and clear its cache.",
+      "Reinstall the app and retry.",
+      "Check service status for known incidents."
+    ],
+    "escalation": "Escalate persistent errors with logs to engineering.",
+    "keywords": "app error service cache reinstall status",
+    "client_text": "What error message appeared and when? Please check whether the app is up to date.",
+    "route": "Техническая поддержка"
+  },
+  {
+    "id": "KB-TECH-04",
+    "title": "IoT device connectivity",
+    "intents": [
+      "technical_support"
+    ],
+    "symptoms": "IoT devices will not connect or transmit data.",
+    "steps": [
+      "Confirm the IoT device is powered and in range.",
+      "Verify the data plan/SIM and APN for IoT.",
+      "Restart the device and the router.",
+      "Re-provision the device in the management portal."
+    ],
+    "escalation": "Escalate to IoT platform support with device IDs.",
+    "keywords": "iot device connect network data transmission provision",
+    "client_text": "Please check that the device is powered on and within range. Try restarting it and the router.",
+    "route": "Техническая поддержка"
+  },
+  {
+    "id": "KB-TECH-05",
+    "title": "Mobile TV and streaming issues",
+    "intents": [
+      "technical_support"
+    ],
+    "symptoms": "Channels missing, buffering, poor picture quality.",
+    "steps": [
+      "Check the subscription tier and channel access.",
+      "Restart the app/device and re-login.",
+      "Test on another network to rule out Wi-Fi issues.",
+      "Verify service status for the streaming platform."
+    ],
+    "escalation": "Escalate content entitlement issues to the TV team.",
+    "keywords": "tv streaming channels buffering picture quality",
+    "client_text": "Please check your channel access and restart the app. Does streaming work on another network?",
+    "route": "Техническая поддержка"
+  }
+]

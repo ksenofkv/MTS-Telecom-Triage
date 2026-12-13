@@ -1,0 +1,638 @@
+{
+  "mode": "lite",
+  "data": {
+    "sha256": "db797a025288669a9291073d1dd9add96b11dfef2f45764032889244be87aeb9",
+    "messages": 3604550,
+    "conversations": 220091,
+    "invalid_dates": 0,
+    "selected": 9133,
+    "train": 7194,
+    "val": 899,
+    "test": 900,
+    "gold_dev": 67,
+    "gold_test": 73,
+    "issues": {
+      "Ремарки клиента или оператора": 5632,
+      "Возможная ошибка в роли спикера": 78,
+      "Пустой текст": 40
+    }
+  },
+  "classification": {
+    "labels": {
+      "intent": [
+        "technical_support",
+        "account_sim",
+        "sales_inquiry",
+        "roaming_international",
+        "data_usage",
+        "billing_payment",
+        "security_privacy",
+        "device_repair",
+        "plan_changes",
+        "network_issue"
+      ],
+      "sub_intent": [
+        "device_handset",
+        "device_protection",
+        "accessories_wearables",
+        "iot_smart_home",
+        "vpn_security",
+        "tv_entertainment",
+        "network_connectivity",
+        "mobile_data_plan",
+        "voice_plan",
+        "roaming",
+        "cloud_storage",
+        "business",
+        "mobile_wallet",
+        "billing_account",
+        "general"
+      ],
+      "sentiment": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "urgency": [
+        "low",
+        "medium",
+        "high"
+      ]
+    },
+    "silver_n": 600,
+    "silver": {
+      "baseline": {
+        "intent": {
+          "macro_f1": 0.783225260383826,
+          "accuracy": 0.8433333333333334
+        },
+        "sub_intent": {
+          "macro_f1": 0.8416538611962238,
+          "accuracy": 0.84
+        },
+        "sentiment": {
+          "macro_f1": 0.8234218603286735,
+          "accuracy": 0.8633333333333333
+        },
+        "urgency": {
+          "macro_f1": 0.7918764316074425,
+          "accuracy": 0.9033333333333333
+        }
+      },
+      "transformer": {
+        "intent": {
+          "macro_f1": 0.45047074654830394,
+          "accuracy": 0.5816666666666667
+        },
+        "sub_intent": {
+          "macro_f1": 0.08652938551202609,
+          "accuracy": 0.13833333333333334
+        },
+        "sentiment": {
+          "macro_f1": 0.49608315433086897,
+          "accuracy": 0.495
+        },
+        "urgency": {
+          "macro_f1": 0.4743593457661899,
+          "accuracy": 0.6
+        }
+      },
+      "selected": {
+        "intent": {
+          "macro_f1": 0.783225260383826,
+          "accuracy": 0.8433333333333334
+        },
+        "sub_intent": {
+          "macro_f1": 0.8416538611962238,
+          "accuracy": 0.84
+        },
+        "sentiment": {
+          "macro_f1": 0.8234218603286735,
+          "accuracy": 0.8633333333333333
+        },
+        "urgency": {
+          "macro_f1": 0.7918764316074425,
+          "accuracy": 0.9033333333333333
+        }
+      }
+    },
+    "gold_n": 73,
+    "gold": {
+      "rules": {
+        "macro_f1": 0.845736777842041,
+        "accuracy": 0.8356164383561644,
+        "correct": 61
+      },
+      "baseline": {
+        "macro_f1": 0.7989440019045281,
+        "accuracy": 0.821917808219178,
+        "correct": 60
+      },
+      "transformer": {
+        "macro_f1": 0.6065401265401266,
+        "accuracy": 0.6575342465753424,
+        "correct": 48
+      },
+      "selected": {
+        "macro_f1": 0.7989440019045281,
+        "accuracy": 0.821917808219178,
+        "correct": 60
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "loss": 1.664,
+        "time_s": 267.6,
+        "intent": 0.4211,
+        "sub_intent": 0.0758,
+        "sentiment": 0.4883,
+        "urgency": 0.4532,
+        "selected": true
+      }
+    ],
+    "train_baseline": 7194,
+    "train_transformer": 1500,
+    "paired_ci95": [
+      -0.28833952566892673,
+      -0.08462854858849442
+    ],
+    "alpha": {
+      "intent": 0.0,
+      "sub_intent": 0.25,
+      "sentiment": 0.0,
+      "urgency": 0.0
+    },
+    "synthetic_probes": {
+      "n": 15,
+      "selected": {
+        "intent": {
+          "macro_f1": 0.7883333333333333,
+          "accuracy": 0.8
+        },
+        "sub_intent": {
+          "macro_f1": 0.9111111111111111,
+          "accuracy": 0.9333333333333333
+        },
+        "sentiment": {
+          "macro_f1": 0.6603174603174603,
+          "accuracy": 0.6666666666666666
+        },
+        "urgency": {
+          "macro_f1": 0.8486772486772486,
+          "accuracy": 0.8666666666666667
+        }
+      },
+      "route_correct": 6
+    }
+  },
+  "ner": {
+    "test_silver": {
+      "n_texts": 70,
+      "micro_precision": 0.4642857142857143,
+      "micro_recall": 0.7222222222222222,
+      "micro_f1": 0.5652173913043478,
+      "tp": 13,
+      "fp": 15,
+      "fn": 5,
+      "per_type": {
+        "PERIOD": {
+          "tp": 1,
+          "fp": 2,
+          "fn": 1,
+          "support": 2,
+          "precision": 0.3333333333333333,
+          "recall": 0.5,
+          "f1": 0.4
+        },
+        "AMOUNT": {
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "support": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEVICE": {
+          "tp": 6,
+          "fp": 6,
+          "fn": 1,
+          "support": 7,
+          "precision": 0.5,
+          "recall": 0.8571428571428571,
+          "f1": 0.631578947368421
+        },
+        "SERVICE": {
+          "tp": 2,
+          "fp": 7,
+          "fn": 3,
+          "support": 5,
+          "precision": 0.2222222222222222,
+          "recall": 0.4,
+          "f1": 0.2857142857142857
+        },
+        "LOCATION": {
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "support": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "truncated_texts": 0,
+      "max_tokens": 128
+    },
+    "validation": {
+      "n_texts": 70,
+      "micro_precision": 0.5806451612903226,
+      "micro_recall": 0.8571428571428571,
+      "micro_f1": 0.6923076923076923,
+      "tp": 18,
+      "fp": 13,
+      "fn": 3,
+      "per_type": {
+        "PERIOD": {
+          "tp": 2,
+          "fp": 1,
+          "fn": 1,
+          "support": 3,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        "AMOUNT": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "DEVICE": {
+          "tp": 5,
+          "fp": 7,
+          "fn": 1,
+          "support": 6,
+          "precision": 0.4166666666666667,
+          "recall": 0.8333333333333334,
+          "f1": 0.5555555555555556
+        },
+        "SERVICE": {
+          "tp": 2,
+          "fp": 5,
+          "fn": 1,
+          "support": 3,
+          "precision": 0.2857142857142857,
+          "recall": 0.6666666666666666,
+          "f1": 0.4
+        },
+        "LOCATION": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "support": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "truncated_texts": 0,
+      "max_tokens": 128
+    },
+    "controls": {
+      "rules": {
+        "n_texts": 12,
+        "micro_precision": 1.0,
+        "micro_recall": 0.7727272727272727,
+        "micro_f1": 0.8717948717948718,
+        "tp": 17,
+        "fp": 0,
+        "fn": 5,
+        "per_type": {
+          "PERIOD": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 0,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "AMOUNT": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "support": 5,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "DEVICE": {
+            "tp": 3,
+            "fp": 0,
+            "fn": 1,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571428571428571
+          },
+          "SERVICE": {
+            "tp": 4,
+            "fp": 0,
+            "fn": 1,
+            "support": 5,
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1": 0.8888888888888888
+          },
+          "LOCATION": {
+            "tp": 2,
+            "fp": 0,
+            "fn": 2,
+            "support": 4,
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666
+          }
+        }
+      },
+      "distilbert": {
+        "n_texts": 12,
+        "micro_precision": 0.5384615384615384,
+        "micro_recall": 0.3181818181818182,
+        "micro_f1": 0.4,
+        "tp": 7,
+        "fp": 6,
+        "fn": 15,
+        "per_type": {
+          "PERIOD": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "support": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714
+          },
+          "AMOUNT": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 5,
+            "support": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "DEVICE": {
+            "tp": 2,
+            "fp": 1,
+            "fn": 2,
+            "support": 4,
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714
+          },
+          "SERVICE": {
+            "tp": 0,
+            "fp": 2,
+            "fn": 5,
+            "support": 5,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "LOCATION": {
+            "tp": 3,
+            "fp": 2,
+            "fn": 1,
+            "support": 4,
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1": 0.6666666666666666
+          }
+        },
+        "truncated_texts": 0,
+        "max_tokens": 128
+      }
+    },
+    "sizes": {
+      "train": 630,
+      "val": 70,
+      "test": 70
+    },
+    "inference": "DistilBERT"
+  },
+  "ner_history": [
+    {
+      "epoch": 1,
+      "loss": 1.1003,
+      "time_s": 48.9,
+      "ner_f1": 0.5,
+      "selected": false
+    },
+    {
+      "epoch": 2,
+      "loss": 0.2645,
+      "time_s": 48.2,
+      "ner_f1": 0.6207,
+      "selected": false
+    },
+    {
+      "epoch": 3,
+      "loss": 0.1029,
+      "time_s": 48.2,
+      "ner_f1": 0.6923,
+      "selected": true
+    }
+  ],
+  "retrieval": {
+    "selected": "dense_minilm",
+    "selection": "max validation (MRR, Hit@1)",
+    "val": {
+      "tfidf": {
+        "recall@1": 0.10874999999999999,
+        "hit@1": 0.3875,
+        "recall@3": 0.24562499999999998,
+        "hit@3": 0.63125,
+        "recall@5": 0.3470833333333333,
+        "hit@5": 0.79375,
+        "mrr": 0.5550393137517498
+      },
+      "bm25": {
+        "recall@1": 0.11187499999999999,
+        "hit@1": 0.396875,
+        "recall@3": 0.23708333333333337,
+        "hit@3": 0.6125,
+        "recall@5": 0.3404166666666667,
+        "hit@5": 0.771875,
+        "mrr": 0.55244971151371
+      },
+      "dense_minilm": {
+        "recall@1": 0.1408333333333333,
+        "hit@1": 0.50625,
+        "recall@3": 0.28583333333333333,
+        "hit@3": 0.671875,
+        "recall@5": 0.3875,
+        "hit@5": 0.771875,
+        "mrr": 0.6254868474332946
+      },
+      "hybrid": {
+        "recall@1": 0.1252083333333333,
+        "hit@1": 0.453125,
+        "recall@3": 0.2910416666666667,
+        "hit@3": 0.665625,
+        "recall@5": 0.39229166666666665,
+        "hit@5": 0.78125,
+        "mrr": 0.5981003972031901
+      }
+    },
+    "test": {
+      "tfidf": {
+        "recall@1": 0.1078888888888889,
+        "hit@1": 0.38166666666666665,
+        "recall@3": 0.2564444444444445,
+        "hit@3": 0.6366666666666667,
+        "recall@5": 0.35044444444444445,
+        "hit@5": 0.755,
+        "mrr": 0.544262066293413
+      },
+      "bm25": {
+        "recall@1": 0.10922222222222222,
+        "hit@1": 0.38166666666666665,
+        "recall@3": 0.2402222222222222,
+        "hit@3": 0.6166666666666667,
+        "recall@5": 0.34844444444444445,
+        "hit@5": 0.7433333333333333,
+        "mrr": 0.5378841502279971
+      },
+      "dense_minilm": {
+        "recall@1": 0.13666666666666666,
+        "hit@1": 0.48,
+        "recall@3": 0.3095555555555556,
+        "hit@3": 0.6916666666666667,
+        "recall@5": 0.40644444444444444,
+        "hit@5": 0.775,
+        "mrr": 0.617551188207392
+      },
+      "hybrid": {
+        "recall@1": 0.13522222222222222,
+        "hit@1": 0.475,
+        "recall@3": 0.31211111111111106,
+        "hit@3": 0.6883333333333334,
+        "recall@5": 0.4091111111111111,
+        "hit@5": 0.785,
+        "mrr": 0.6134198963732632
+      }
+    },
+    "control": {
+      "tfidf": {
+        "recall@1": 0.8653846153846154,
+        "hit@1": 0.9230769230769231,
+        "recall@3": 1.0,
+        "hit@3": 1.0,
+        "recall@5": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9615384615384616
+      },
+      "bm25": {
+        "recall@1": 0.8653846153846154,
+        "hit@1": 0.9230769230769231,
+        "recall@3": 1.0,
+        "hit@3": 1.0,
+        "recall@5": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9615384615384616
+      },
+      "dense_minilm": {
+        "recall@1": 0.9038461538461539,
+        "hit@1": 0.9615384615384616,
+        "recall@3": 0.9807692307692307,
+        "hit@3": 1.0,
+        "recall@5": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9807692307692307
+      },
+      "hybrid": {
+        "recall@1": 0.9038461538461539,
+        "hit@1": 0.9615384615384616,
+        "recall@3": 1.0,
+        "hit@3": 1.0,
+        "recall@5": 1.0,
+        "hit@5": 1.0,
+        "mrr": 0.9807692307692307
+      }
+    },
+    "sizes": {
+      "val": 320,
+      "test": 600,
+      "control": 26
+    },
+    "hybrid_dense_weight": 0.5
+  },
+  "generation": {
+    "n": 120,
+    "answered": 55,
+    "abstained": 65,
+    "coverage": 0.4583333333333333,
+    "abstain_rate": 0.5416666666666667,
+    "decisions": {
+      "topic_conflict": 37,
+      "ok": 55,
+      "low_score": 8,
+      "no_anchor": 15,
+      "no_domain": 2,
+      "ambiguous": 3
+    },
+    "grounded_exact_answered": 1.0,
+    "topic_match_answered_silver": 0.8,
+    "route_match_silver_before_refusal": 0.8083333333333333,
+    "route_match_silver": 0.7416666666666667,
+    "routed_without_draft": 55,
+    "ood_dev": {
+      "n": 12,
+      "abstained": 12
+    },
+    "article_control": {
+      "n": 26,
+      "answers": 12,
+      "correct_sources": 12,
+      "source_precision_answered": 1.0,
+      "correct_source_rate_all": 0.46153846153846156,
+      "mean_recall_of_cited_article": 0.4423076923076923
+    },
+    "ood": {
+      "n": 24,
+      "abstained": 22,
+      "abstain_rate": 0.9166666666666666
+    }
+  },
+  "latency": {
+    "device": "cpu",
+    "n": 40,
+    "p50_ms": 138.473966499987,
+    "p95_ms": 177.98833154965897,
+    "max_ms": 216.12330500011012
+  },
+  "outcomes": {
+    "unknown": 113,
+    "unresolved": 3,
+    "resolved": 3,
+    "escalated": 1
+  },
+  "manual": {
+    "reviewed": 0,
+    "assigned": 30,
+    "accuracy": null
+  },
+  "checks": {
+    "transformer": true,
+    "neural_ner": true,
+    "all_retrievers": true,
+    "full_profile": false,
+    "gold_complete": true
+  }
+}

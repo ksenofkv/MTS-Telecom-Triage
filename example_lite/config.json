@@ -1,0 +1,107 @@
+{
+  "seed": 42,
+  "mode": "lite",
+  "device": "cpu",
+  "cache_version": "triage-v3",
+  "head_turns": 6,
+  "max_convs": 9000,
+  "split_ratios": [
+    0.2,
+    0.5
+  ],
+  "max_train_transformer": 1500,
+  "max_val": 320,
+  "max_test": 600,
+  "tfidf": {
+    "analyzer": "word",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 20000,
+    "sublinear_tf": true,
+    "strip_accents": "unicode",
+    "stop_words": "english"
+  },
+  "sgd": {
+    "loss": "log_loss",
+    "alpha": 1e-05,
+    "max_iter": 40,
+    "tol": 0.001,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "token_limit": 128,
+  "epochs": 1,
+  "encoder": "distilbert-base-uncased",
+  "encoder_revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+  "batch_size": 12,
+  "eval_batch_size": 24,
+  "lr": 3e-05,
+  "max_grad_norm": 1.0,
+  "dropout": 0.1,
+  "weight_decay": 0.01,
+  "warmup_ratio": 0.06,
+  "loss_weights": {
+    "intent": 0.5,
+    "sub_intent": 0.1,
+    "sentiment": 0.2,
+    "urgency": 0.2
+  },
+  "class_weights": true,
+  "bounds": [
+    0.2,
+    10.0
+  ],
+  "fp16": false,
+  "checkpoint_every": 250,
+  "ner_max_len": 128,
+  "ner_epochs": 3,
+  "ner_min_validation_f1": 0.5,
+  "ner_max": 700,
+  "ner_lr": 4e-05,
+  "ner_warmup_ratio": 0.1,
+  "ner_max_client_turns": 3,
+  "ner_train_fraction": 0.9,
+  "retrieval_tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "sublinear_tf": true,
+    "stop_words": "english"
+  },
+  "dense_name": "local MiniLM",
+  "dense_key": "d540f5dd4aaa93253240153cce60f02e733e500dac6ee62a9bea29a532f468f0",
+  "hybrid_weight": 0.5,
+  "methods": [
+    "tfidf",
+    "bm25",
+    "dense_minilm",
+    "hybrid"
+  ],
+  "answer_threshold": 0.3,
+  "min_intent_conf": 0.3,
+  "retry_threshold": 0.35,
+  "top_k": 3,
+  "gen_sample_size": 120,
+  "routes": {
+    "network_issue": "Сеть и покрытие",
+    "billing_payment": "Расчёты и платежи",
+    "account_sim": "Аккаунт и SIM",
+    "roaming_international": "Роуминг",
+    "data_usage": "Мобильный интернет",
+    "sales_inquiry": "Продажи",
+    "plan_changes": "Изменение тарифа",
+    "device_repair": "Ремонт и страхование",
+    "security_privacy": "Безопасность аккаунта",
+    "technical_support": "Техническая поддержка"
+  },
+  "alpha": {
+    "intent": 0.0,
+    "sub_intent": 0.25,
+    "sentiment": 0.0,
+    "urgency": 0.0
+  }
+}

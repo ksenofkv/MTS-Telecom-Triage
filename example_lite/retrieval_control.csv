@@ -1,0 +1,27 @@
+﻿query,relevant,top3,hit1
+There are no bars on my phone and I can't make a call.,KB-NET-01,"KB-NET-01, KB-NET-02, KB-ACC-01",True
+Halfway through a conversation the audio breaks up and my calls drop.,KB-NET-02,"KB-NET-02, KB-NET-01, KB-TECH-02",True
+The basement in our office is a dead zone. Can a booster help?,KB-NET-03,"KB-NET-03, KB-NET-01, KB-NET-02",True
+I went over my data cap. How do I avoid another overage?,KB-DATA-01,"KB-DATA-01, KB-DATA-03, KB-PLAN-01",True
+My internet slows down after 20 GB. Is my speed being limited?,KB-DATA-02,"KB-DATA-02, KB-ROAM-03, KB-NET-02",True
+Where did my unused gigabytes go this month? I have rollover.,KB-DATA-03,"KB-DATA-03, KB-DATA-01, KB-PLAN-03",True
+I need an itemized invoice to dispute a mysterious charge.,KB-BILL-01,"KB-BILL-01, KB-DEV-02, KB-BILL-02",True
+Can I get a refund or a credit for last month's billing error?,KB-BILL-02,"KB-BILL-02, KB-BILL-03, KB-BILL-01",True
+My payment was declined and I have a past-due balance.,KB-BILL-03,"KB-BILL-03, KB-BILL-02, KB-PLAN-03",True
+My number is still with my old carrier after the SIM change.,KB-ACC-01,"KB-ACC-01, KB-ACC-02, KB-NET-01",True
+My phone was stolen. Please block the line.,KB-ACC-02,"KB-ACC-02, KB-SEC-02, KB-PLAN-02",True
+I'm locked out because I forgot the PIN for my account.,KB-ACC-03,"KB-ACC-03, KB-SEC-02, KB-ACC-02",True
+How do I enable roaming before I leave the country?,KB-ROAM-01,"KB-ROAM-01, KB-ROAM-03, KB-ROAM-02",True
+How much will international calls cost during my trip?,KB-ROAM-02,"KB-ROAM-02, KB-NET-02, KB-ROAM-01",True
+I have a travel pass but my mobile data doesn't work abroad.,KB-ROAM-03,"KB-ROAM-03, KB-ROAM-01, KB-ROAM-02",True
+I need to switch to a cheaper data tier.,KB-PLAN-01,"KB-PLAN-01, KB-DATA-01, KB-DATA-03",True
+How much will it cost to add another line for my son?,KB-PLAN-02,"KB-PLAN-02, KB-SALES-03, KB-SALES-01",True
+Will I pay an early termination fee if I cancel today?,KB-PLAN-03,"KB-PLAN-03, KB-BILL-03, KB-ACC-02",True
+I cracked my screen. Where can I get the display repaired?,KB-DEV-01,"KB-DEV-01, KB-DEV-03, KB-TECH-01",True
+I cracked my screen. How do I file an insurance claim?,KB-DEV-02,"KB-DEV-01, KB-DEV-02, KB-DEV-03",False
+My VPN keeps disconnecting. How do I reconnect?,KB-SEC-01,"KB-SEC-01, KB-TECH-02, KB-DATA-02",True
+Can you suggest a business plan for a team of 15?,KB-SALES-03,"KB-SALES-03, KB-SALES-01, KB-PLAN-02",True
+My new headset won't pair with my phone over Bluetooth.,KB-TECH-02,"KB-TECH-02, KB-NET-02, KB-ROAM-03",True
+I lost my phone. Please suspend the SIM and help me file an insurance claim.,"KB-ACC-02, KB-DEV-02","KB-ACC-02, KB-NET-01, KB-ACC-01",True
+I need to check my invoice for an unknown charge and get a refund.,"KB-BILL-01, KB-BILL-02","KB-BILL-01, KB-BILL-02, KB-BILL-03",True
+Please explain international rates and how to enable roaming.,"KB-ROAM-01, KB-ROAM-02","KB-ROAM-01, KB-ROAM-02, KB-ROAM-03",True

@@ -1,0 +1,16 @@
+﻿query,intent,sub_intent,sentiment,urgency,pred_intent,pred_sub_intent,pred_sentiment,pred_urgency,route,expected_route
+My phone was stolen an hour ago. Please suspend the line immediately.,account_sim,device_handset,neutral,high,account_sim,device_handset,neutral,high,Аккаунт и SIM,Аккаунт и SIM
+I am upset that my screen broke. Where do I file an insurance claim?,device_repair,device_protection,negative,medium,device_repair,device_protection,neutral,medium,Ручной разбор первой линией,Ремонт и страхование
+My wireless earbuds will not pair over Bluetooth.,technical_support,accessories_wearables,neutral,medium,technical_support,accessories_wearables,positive,medium,Техническая поддержка,Техническая поддержка
+My smart thermostat keeps disconnecting. This is really annoying.,technical_support,iot_smart_home,negative,medium,technical_support,iot_smart_home,negative,medium,Ручной разбор первой линией,Техническая поддержка
+My work VPN is down and I cannot work. I need it restored now.,security_privacy,vpn_security,neutral,high,security_privacy,vpn_security,negative,high,Безопасность аккаунта,Безопасность аккаунта
+I love the TV package. How much does an extra channel cost?,sales_inquiry,tv_entertainment,positive,low,sales_inquiry,tv_entertainment,positive,low,Продажи,Продажи
+We have no signal in our entire building. This is unacceptable.,network_issue,network_connectivity,negative,high,technical_support,general,negative,medium,Техническая поддержка,Сеть и покрытие
+I have used up my data this month. Can you show me my usage?,data_usage,mobile_data_plan,neutral,medium,data_usage,mobile_data_plan,neutral,medium,Ручной разбор первой линией,Мобильный интернет
+I would like to switch to a different voice plan.,plan_changes,voice_plan,neutral,medium,plan_changes,voice_plan,neutral,medium,Ручной разбор первой линией,Изменение тарифа
+"No rush, I am planning a trip. What are the roaming rates for Spain?",roaming_international,roaming,neutral,low,roaming_international,roaming,neutral,low,Роуминг,Роуминг
+My cloud backup keeps failing. I am frustrated.,technical_support,cloud_storage,negative,medium,technical_support,cloud_storage,negative,medium,Ручной разбор первой линией,Техническая поддержка
+We are happy with your service. How much is a business plan for our team?,sales_inquiry,business,positive,low,plan_changes,business,negative,medium,Ручной разбор первой линией,Продажи
+Someone is making payments from my mobile wallet right now. I am furious.,security_privacy,mobile_wallet,negative,high,technical_support,mobile_wallet,neutral,high,Техническая поддержка,Безопасность аккаунта
+There is an unexpected charge on my bill. Can you check it?,billing_payment,billing_account,neutral,medium,billing_payment,billing_account,neutral,medium,Расчёты и платежи,Расчёты и платежи
+"Thank you, the service is great. Can I cancel at the end of the month?",plan_changes,general,positive,medium,plan_changes,general,positive,medium,Ручной разбор первой линией,Изменение тарифа
