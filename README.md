@@ -1,6 +1,6 @@
 # Помощник оператора телеком-поддержки
 
-**Telecom Data & AI · НИЯУ МИФИ × МТС · NLP Engineer**
+**Telecom Data & AI · НИЯУ МИФИ × МТС · NLP Engineer.**
 
 Intelligent Telecom Support Ticket Triage
 
