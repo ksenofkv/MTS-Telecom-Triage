@@ -1,4 +1,4 @@
-# Python 3.12. Установите torch==2.7.1 с нужным индексом CUDA или CPU перед этой командой.
+# Python 3.12. Сначала установите сборку torch для CUDA 12.8 или CPU по инструкции README.
 torch==2.7.1
 numpy==2.2.6
 pandas==2.2.3
@@ -8,6 +8,7 @@ matplotlib==3.10.8
 ipykernel==6.29.5
 ipython==8.37.0
 ipywidgets==8.1.9
+jupyterlab==4.6.7
 nbformat==5.10.4
 tqdm==4.70.1
 transformers==4.53.3
@@ -15,3 +16,5 @@ sentence-transformers==4.1.0
 huggingface-hub==0.36.2
 tokenizers==0.21.4
 safetensors==0.8.0
+sentencepiece==0.2.1
+protobuf==5.29.5

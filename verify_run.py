@@ -1,144 +1,159 @@
-"""Проверка результатов без переобучения. Пример: python verify_run.py artifacts/full"""
+"""Проверка результатов одного запуска V4 без обучения и чтения весов."""
+import argparse
 import csv
 import json
 import math
-import sys
 from pathlib import Path
 
-def check(ok, text):
+
+def check(ok, message):
     if not ok:
-        raise ValueError(text)
+        raise ValueError(message)
 
-def check_routes(label, records, expected, stats, config, prediction=None):
-    """Пересчитывает оба маршрута по одной выгрузке с одинаковым набором целей."""
-    queues = config["routes"]
-    first = config["review_route"]
-    allowed = set(queues.values()) | {first}
-    counts = dict(n=len(records), before=0, after=0, fixed=0, lost=0, first_line=0)
-    for i, (row, target) in enumerate(zip(records, expected, strict=True), 2):
-        context = f"{label}, строка {i}"
-        old, new, why = row["previous_route"], row["route"], row["route_reason"]
-        check(old in allowed and new in allowed, f"{context}. Незнакомый отдел")
-        check(why in {"direct", "product", "outside_service", "low_confidence", "no_service", "invalid_input"},
-              f"{context}. Неизвестная причина маршрута")
-        check((new != first) == (why in {"product", "direct"}), f"{context}. Неверный маршрут")
-        if why == "direct":
-            check(old == new, f"{context}. Прямое назначение изменилось")
-        if why in {"product", "no_service", "low_confidence"}:
-            check(old == first, f"{context}. Ошибка предыдущего маршрута")
-        check(row["abstained"] in {"True", "False"} and (why == "direct" or row["abstained"] == "True"),
-              f"{context}. Инструкция недопустима для этого основания")
-        if prediction:
-            candidate = queues[row[prediction]]
-            check(old in (first, candidate) and new in (first, candidate),
-                  f"{context}. Назначенный отдел противоречит прогнозу")
-            confidence = float(row["intent_conf"])
-            check(0 <= confidence <= 1, f"{context}. Неверная уверенность в теме")
-            if old != first or new != first:
-                check(confidence >= config["min_intent_conf"], f"{context}. Назначение ниже порога")
-        if "expected_route" in row:
-            check(row["expected_route"] == target, f"{context}. Подменён ожидаемый отдел")
-        before, after = old == target, new == target
-        counts["before"] += before
-        counts["after"] += after
-        counts["fixed"] += after and not before
-        counts["lost"] += before and not after
-        counts["first_line"] += new == first
-    for key, value in counts.items():
-        check(stats.get(key) == value, f"{label}. Метрика {key} не совпадает с CSV")
 
-def check_remaining(metrics, expected_size):
-    """Для §6.7 доступны только агрегаты. Проверяем размер и согласованность переходов."""
-    n, before, after, fixed, lost = (metrics.get(k) for k in ("n", "before", "after", "fixed", "lost"))
-    check(n == expected_size and n > 0, "Размер остатка не соответствует тесту классификаторов")
-    check(all(type(x) is int and 0 <= x <= n for x in (before, after, fixed, lost)),
-          "Счётчики оставшейся части вне допустимого диапазона")
-    check(fixed <= n - before and lost <= before and after == before + fixed - lost,
-          "Не сходится баланс маршрутов оставшейся части теста")
-
-def verify(root):
+def verify(folder):
     def read(name):
-        return json.loads((root/name).read_text(encoding="utf-8"))
-    def rows(name):
-        with (root/name).open(encoding="utf-8-sig", newline="") as stream:
-            return list(csv.DictReader(stream))
-    report = read("metrics.json")
-    config = read("config.json")
-    check(config["mode"]==report["mode"],"Профили не совпадают")
-    kb = {a["id"]:a for a in read("knowledge_base.json")}
-    check(len(kb)==32 and len(config["routes"])==10,"Неполная база или карта очередей")
-    test = rows("agent_assistant_results.csv")
-    gen = report["generation"]
-    check(len(test)==gen["n"]==len({r["conversation_id"] for r in test}),"Проверьте размер CSV и дубли")
-    manifest = rows("conversations_labeled.csv")
-    index = {x["conversation_id"]:x["split"] for x in manifest}
-    labels = {x["conversation_id"]:x["intent"] for x in manifest}
-    check(len(index)==len(manifest),"Повтор conversation_id между сплитами")
-    gold = rows("gold_predictions.csv")
-    check(len(gold)==report["data"]["gold_test"] and not any(g["conversation_id"] in index for g in gold),
-          "Утечка или неполный gold")
-    answered=0
-    for row in test:
-        check(index.get(row["conversation_id"])=="test","В выгрузке оказался не тестовый диалог")
-        check(labels[row["conversation_id"]] == row["silver_intent"], "Метка темы расходится с разбиением")
-        check(row["abstained"] in ("True","False"),"Проверьте флаг отказа")
-        if row["abstained"]=="True":
-            check(row["rag_doc"]=="ABSTAINED" and not row["groundedness"],"Отказ получил оценку или ссылку")
-            continue
-        answered+=1
-        doc = kb[row["rag_doc"]]
-        check(row["intent"] in doc["intents"] and row["route"]==doc["route"],"Конфликт статьи и темы")
-        check(row["agent_draft"]=="Thanks for contacting support. "+doc["client_text"],"Изменён черновик")
-        check(row["rag_doc"]==json.loads(row["rag"])[0][0],"Источник вне первой позиции")
-    check(answered==gen["answered"] and math.isclose(answered/len(test),gen["coverage"]),"Несогласованные числа")
-    routes=config["routes"]
-    routed_without=0
-    route_hits=0
-    for row in test:
-        refusal=row["abstained"]=="True"
-        check(row["action"]==("manual_review" if refusal else "check_draft"), "Действие не соответствует решению")
-        check(row["route"] in (routes[row["intent"]],config.get("review_route","Ручной разбор первой линией")),"Неверное назначение отдела")
-        routed_without += int(refusal and row["route"]==routes[row["intent"]])
-        route_hits += int(row["route"]==routes[row["silver_intent"]])
-    check(routed_without==gen["routed_without_draft"] and
-          math.isclose(route_hits/len(test),gen["route_match_silver"]), "Метрики маршрутизации не соответствуют CSV")
-    ood=rows("ood_control.csv")
-    check(len(ood)==gen["ood"]["n"] and sum(r["abstained"]=="True" for r in ood)==gen["ood"]["abstained"],
-          "Метрика отказов не соответствует CSV")
-    if "route_policy" in config or "routing_comparison" in gen or "previous_route" in test[0]:
-        check(bool(config.get("route_policy")) and "routing_comparison" in gen, "Нет версии или сравнения маршрутов")
-        check_routes("Корпус", test, [routes[r["silver_intent"]] for r in test],
-                     gen["routing_comparison"], config, "intent")
-        check_routes("Посторонние запросы", ood, [config["review_route"]] * len(ood),
-                     gen["ood"]["routing"], config)
-        probes = rows("scenario_predictions.csv")
-        scenarios = report["classification"]["synthetic_probes"]
-        check_routes("Авторские сценарии", probes, [routes[r["intent"]] for r in probes],
-                     scenarios["routing"], config, "pred_intent")
-        check(scenarios["n"] == len(probes) and scenarios["route_correct"] == scenarios["routing"]["after"],
-              "Итог по авторским сценариям расходится с маршрутами")
-        if "routing_remaining" in gen:
-            check_remaining(gen["routing_remaining"], report["classification"]["silver_n"] - len(test))
-    control=rows("draft_control.csv")
-    summary=gen["article_control"]
-    check(len(control)==summary["n"] and sum(r["abstained"]=="False" for r in control)==summary["answers"] and
-          sum(r["chosen"] in r["expected"].split(",") for r in control)==summary["correct_sources"],
-          "Метрики по статьям не соответствуют CSV")
-    for group in ("test","control"):
-        for method,s in report["retrieval"][group].items():
-            for kind in ("hit","recall"):
-                scores=[s[f"{kind}@{k}"] for k in (1,3,5)]
-                check(0<=scores[0]<=scores[1]<=scores[2]<=1,f"Неверная {kind} для {method}")
-            for k in (1,3,5):
-                check(s[f"recall@{k}"]<=s[f"hit@{k}"]+1e-10,"Полнота выше доли попаданий")
-    ner=report["ner"]["test_silver"]
-    if ner:
-        exact=2*ner["tp"]/max(1,2*ner["tp"]+ner["fp"]+ner["fn"])
-        check(math.isclose(exact,ner["micro_f1"]),"Ошибка F1 NER")
-    if report["mode"]=="full":
-        check(all(report["checks"].values()),"Часть этапов full пропущена. Проверьте модули и модели.")
-    print("Согласованность проверена.",report["mode"],"Обращений",len(test),"Черновиков",answered)
-    return report
+        return json.loads((folder / name).read_text(encoding="utf-8-sig"))
 
-if __name__=="__main__":
-    verify(Path(sys.argv[1] if len(sys.argv)>1 else "artifacts/full"))
+    def rows(name):
+        with (folder / name).open(encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream)
+            check(reader.fieldnames, f"{name} пуст")
+            return list(reader)
+
+    def column(table, field):
+        return {r[field] for r in table}
+
+    config, metrics, env = map(read, ["config.json", "metrics.json", "environment.json"])
+    mode = metrics["mode"]
+    check("audit" in metrics, "Завершите разделы 9.3 и 9.4 в том же ядре")
+    check(config["route_policy"] == "service-kb-v4", "Нужны правила V4")
+    check(mode == config["mode"] and config["device"] == env["device"], "Расхождение сред")
+    if mode == "full":
+        check(all(metrics["checks"].values()), "Неполный запуск full")
+    for name in ("run_summary.csv", "audit_summary.md", "leaderboard_classification.csv",
+                 "leaderboard_ner.csv", "leaderboard_search_articles.csv", "new_scenarios.csv",
+                 "presentation_examples/examples.csv", "presentation_examples/dialogues.csv"):
+        check((folder / name).stat().st_size, f"Пустой файл {name}")
+
+    gold = rows("gold_predictions.csv")
+    weights = rows("selected_weights.csv")
+    check(len(gold) == len(column(gold, "conversation_id")) == metrics["classification"]["gold_n"],
+          "Размер ручного теста или повтор ID")
+    check(sum(r["selected"] != r["gold_intent"] for r in gold) == metrics["audit"]["gold_errors"],
+          "Число ошибок на ручном тесте")
+    check(column(weights, "task") == {"intent", "sub_intent", "sentiment", "urgency"},
+          "Пропущены задачи классификации")
+    for row in weights:
+        coef = [float(v) for k, v in row.items() if k != "task"]
+        check(min(coef) >= 0 and math.isclose(sum(coef), 1, abs_tol=1e-6), "Веса ансамбля")
+
+    gen = metrics["generation"]
+    ab = gen["policy_ab"]
+    compare = rows("policy_ab.csv")
+    check("v4" in compare[0], "Нужны результаты V4")
+    for row, stat in zip(compare, ab["counts"], strict=True):
+        check(row == {k: str(v) for k, v in stat.items()}, "Не совпали policy_ab.csv и metrics.json")
+        check(int(row["v4"]) - int(row["v3"]) == int(row["Изменение"]), "Разница V3 и V4")
+    changes = rows("v4_changes.csv")
+    check(len(changes) == ab["changed"], "Число изменений V4")
+    route = rows("routing_ab.csv")[0]
+    for key in ("n", "before", "after", "fixed", "lost"):
+        check(int(route[key]) == gen["routing_total"][key], f"Маршруты, поле {key}")
+    check(int(route["after"]) - int(route["before"]) == int(route["fixed"]) - int(route["lost"]),
+          "Баланс изменений маршрута")
+
+    kb = read("knowledge_base.json")
+    articles = {a["id"]: a["client_text"] for a in kb}
+    check(len(articles) == len(kb) == 32, "Состав базы знаний")
+    cases = rows("agent_assistant_results.csv")
+    check(len(cases) == len(column(cases, "conversation_id")) == gen["n"], "Число обращений")
+    given = new = lost = 0
+    for i, row in enumerate(cases, 2):
+        doc, meta = row["rag_doc"], json.loads(row["prompt"])
+        draft = doc != "ABSTAINED"
+        check(row["abstained"] == str(not draft), f"Статус ответа в строке {i}")
+        new += draft and not row["previous_doc"]
+        lost += not draft and bool(row["previous_doc"])
+        check(row["priority"] in {"P1", "P2", "P3"}, f"Приоритет в строке {i}")
+        check(meta["template"] == "kb_client_v1", f"Шаблон в строке {i}")
+        if draft:
+            given += 1
+            check(doc in articles and meta["selected_id"] == doc and row["reason"] == "ok",
+                  f"ID статьи в строке {i}")
+            check(meta["prefix"] == "Thanks for contacting support." and meta["source_field"] == "client_text"
+                  and meta["refusal"] is None and float(row["groundedness"]) == 1, f"Источник в строке {i}")
+            check(row["agent_draft"] == meta["prefix"] + " " + articles[doc],
+                  f"Текст расходится с источником в строке {i}")
+        else:
+            check(meta["selected_id"] is None and meta["refusal"] == row["reason"]
+                  and row["reason"] != "ok" and not row["groundedness"], f"Отказ в строке {i}")
+            check(row["agent_draft"] == "I need more information to confirm the right procedure. "
+                  "A support specialist should review this request.", f"Текст отказа в строке {i}")
+    check((given, len(cases) - given) == (gen["answered"], gen["abstained"]), "Число ответов")
+    check((new, lost) == (ab["new_drafts"], ab["new_refusals"]), "Изменения числа ответов")
+
+    ctrl = rows("draft_control.csv")
+    right = sum(r["chosen"] in r["expected"].split(",") for r in ctrl)
+    refs = sum(bool(r["chosen"]) for r in ctrl)
+    counts = gen["article_control"]
+    check((len(ctrl), refs, right) == (counts["n"], counts["answers"], counts["correct_sources"]),
+          "Контрольные статьи")
+    outside = rows("ood_control.csv")
+    refused = sum(r["abstained"] == "True" for r in outside)
+    check((len(outside), refused) == (gen["ood"]["n"], gen["ood"]["abstained"]), "Отказы вне тематики")
+
+    def check_series(group_name, expected_size):
+        check(group_name in gen, f"Пропущена проверка {group_name}")
+        checks = rows(f"{group_name}_cases.csv")
+        check(column(checks, "version") == {"v3", "v4"}, "Состав версий контрольной серии")
+        variants = [column([r for r in checks if r["version"] == v], "query") for v in ("v3", "v4")]
+        check(variants[0] == variants[1], f"Разные входы V3 и V4 в {group_name}")
+        for version in ("v3", "v4"):
+            group = [r for r in checks if r["version"] == version]
+            check(len(group) == len(column(group, "query")) == expected_size,
+                  f"Число или состав контрольных примеров {group_name}")
+            check(all({r["eligible"], r["must_refuse"]} == {"True", "False"} for r in group),
+                  f"Признак обязательного отказа в контрольной серии {version}")
+            eligible = [r for r in group if r["eligible"] == "True"]
+            negatives = [r for r in group if r["must_refuse"] == "True"]
+            obs = gen[group_name][version]
+            check(len(eligible) + len(negatives) == len(group) and
+                  len(eligible) == obs["Есть инструкция"] and len(negatives) == obs["Нужен отказ"],
+                  "Размер контрольной серии")
+            correct = sum(bool(r["article"]) and r["article"] in r["expected_docs"].split(",") for r in eligible)
+            missing = sum(not r["article"] for r in eligible)
+            check(correct == obs["Верная статья"] and missing == obs["Пропущенные ответы"]
+                  and len(eligible) - correct - missing == obs["Ошибочная статья"]
+                  and sum(not r["article"] for r in negatives) == obs["Верные отказы"],
+                  f"Решения в контрольной серии {version}")
+        return variants[0]
+    regression = check_series("holdout", 45)
+    final = check_series("confirm", 50)
+    check(final.isdisjoint(regression), "Примеры в разделах 6.10 и 6.11 пересекаются")
+
+    review, pending = rows("review_to_complete.csv"), rows("review_pending.csv")
+    manual = metrics["manual"]
+    check(len(review) == len(column(review, "review_id")) == manual["assigned"], "Задания на проверку")
+    check(column(review, "correct") <= {"0", "1", ""}, "Неизвестная ручная оценка")
+    check(column(review, "conversation_id") <= column(cases, "conversation_id"), "Номера диалогов в ручной проверке")
+    check([r for r in review if not r["correct"]] == pending, "Состав review_pending.csv")
+    check(len(review) - len(pending) == manual["reviewed"] and
+          sum(r["correct"] == "1" for r in review) == manual["correct"], "Ручные оценки")
+    print(f"V4 · {mode} · {env['device']} · проверенные файлы согласованы")
+    print(f"Черновики {given}/{len(cases)} · новых {new} · новых отказов {lost}")
+    print(f"Верные ссылки на контроле {right}/{refs} из {len(ctrl)} обращений")
+    print(f"Отказы вне тематики {refused}/{len(outside)} · ручных оценок {manual['reviewed']}/{len(review)}")
+    final_stats = gen["confirm"]["v4"]
+    print(f"Раздел 6.11 · верных статей {final_stats['Верная статья']}/{final_stats['Есть инструкция']} · "
+          f"обоснованных отказов {final_stats['Верные отказы']}/{final_stats['Нужен отказ']}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", nargs="?", type=Path, default=Path("artifacts/full_plus_v4"),
+                        help="папка с metrics.json и таблицами текущего запуска")
+    try:
+        verify(parser.parse_args().folder)
+    except (OSError, ValueError, KeyError, TypeError, IndexError, csv.Error) as error:
+        parser.exit(1, f"Проверка не пройдена. {error}\n")

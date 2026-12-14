@@ -1,12 +1,31 @@
+# Локальные настройки, окружения и временные файлы
 __pycache__/
-*.pyc
+*.py[cod]
 .ipynb_checkpoints/
 .venv*/
+venv/
+.env
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*
+
+# Данные, веса, кеши и рабочие выгрузки
 artifacts/
 data/
+cache/
+.cache/
 telecom_200k.csv
 *.safetensors
 *.pt
 *.npz
+*.part
 manual_review.csv
-.env
+manual_pending.csv
+review_*.csv
+agent_assistant_results.csv
+conversations_labeled.csv
+v4_changes.csv
