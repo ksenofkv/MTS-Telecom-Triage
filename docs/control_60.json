@@ -1,0 +1,454 @@
+[
+  {
+    "q": "My handbag got snatched with my mobile inside. I need that line suspended straight away.",
+    "topic": "account_sim",
+    "ids": [
+      "KB-ACC-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I've gone part time and hardly use any mobile data now. Can you move me onto a cheaper tariff with fewer gigabytes?",
+    "topic": "plan_changes",
+    "ids": [
+      "KB-PLAN-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Which Android phone in your shop would you recommend for taking photos in low light?",
+    "topic": "sales_inquiry",
+    "ids": [
+      "KB-SALES-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Several channels have disappeared from the TV package I watch on my phone. They were there last night. Where have they gone?",
+    "topic": "technical_support",
+    "ids": [
+      "KB-TECH-05"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "My earbuds appear in the Bluetooth list, but tapping their name just spins and then says pairing failed.",
+    "topic": "technical_support",
+    "ids": [
+      "KB-TECH-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I pay a little extra each month for handset cover. My phone fell into the sink today. What evidence will I need if I make a claim?",
+    "topic": "device_repair",
+    "ids": [
+      "KB-DEV-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I want to buy a handset for my dad. A big display and simple menus matter most. What models do you carry?",
+    "topic": "sales_inquiry",
+    "ids": [
+      "KB-SALES-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I wrote earlier because incoming calls kept cutting out. Everything is back to normal now. You can close the ticket.",
+    "topic": "network_issue",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "Just landed in Peru. Calls come through but I can only get online in the hotel on Wi-Fi. I've got an international data pass. Any ideas?",
+    "topic": "roaming_international",
+    "ids": [
+      "KB-ROAM-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Any chance a mast is down near the waterfront? None of us can get a signal along the whole quayside this afternoon.",
+    "topic": "network_issue",
+    "ids": [
+      "KB-NET-01",
+      "KB-NET-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Can you help me figure out why people sound like robots when they ring my cell? We can barely hold a conversation.",
+    "topic": "network_issue",
+    "ids": [
+      "KB-NET-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I need to discuss my phone insurance claim with a human specialist. Please don't send instructions.",
+    "topic": "device_repair",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "I'm getting quotes for our veterinary practice. Do you offer a business mobile package with all the staff numbers on one invoice?",
+    "topic": "sales_inquiry",
+    "ids": [
+      "KB-SALES-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'm heading overseas for work. Can you explain which roaming option to choose and what I need to do to switch it on?",
+    "topic": "roaming_international",
+    "ids": [
+      "KB-ROAM-01",
+      "KB-ROAM-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'm new in town and looking for a mobile provider. I'm not sure which of your subscriptions would suit me. Can someone help me choose?",
+    "topic": "sales_inquiry",
+    "ids": [
+      "KB-SALES-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I get full bars but web pages crawl on 5G. I saw a fair use warning yesterday. Is my connection being capped?",
+    "topic": "data_usage",
+    "ids": [
+      "KB-DATA-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'll be away at a conference and need to ring home each evening. How much will those calls cost on your network while I'm overseas?",
+    "topic": "roaming_international",
+    "ids": [
+      "KB-ROAM-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Just a quick update about the porting delay. All sorted this morning, and people can reach me on the right number now. I'm happy to close this case.",
+    "topic": "account_sim",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "I'm on your basic monthly package. Could I move up a tier for more mobile data without waiting until renewal?",
+    "topic": "plan_changes",
+    "ids": [
+      "KB-PLAN-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "My daughter is finally old enough for her own phone. Can we put another line on our current family account?",
+    "topic": "plan_changes",
+    "ids": [
+      "KB-PLAN-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Can the airline switch my seat to the aisle? My reservation is on my phone.",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "The glass on my phone chipped on the stairs. The display still lights up but I can't swipe on the left. Could you arrange a repair?",
+    "topic": "device_repair",
+    "ids": [
+      "KB-DEV-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "It was a Bluetooth pairing problem with my headphones. I've paired them now and the sound is fine. That's all, thanks.",
+    "topic": "technical_support",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "I scanned the code you mailed me yesterday. The eSIM profile is listed on the phone but it hasn't gone live yet. How far along is the activation?",
+    "topic": "account_sim",
+    "ids": [
+      "KB-ACC-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I can use the phone just fine. It's the password for the customer portal I've forgotten. How do I get back into my mobile account?",
+    "topic": "account_sim",
+    "ids": [
+      "KB-ACC-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "My phone can call and text. Downloading a small attachment over the mobile network takes forever though, even first thing in the morning. I haven't checked how much high speed data I've got left. What should I test first?",
+    "topic": "data_usage",
+    "ids": [
+      "KB-DATA-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'm not asking about my phone. Could you explain why the price of gas went up and how it affects my heating bill?",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "My phone died during the night. Holding the power button does nothing and the screen stays completely black. What should I try?",
+    "topic": "technical_support",
+    "ids": [
+      "KB-TECH-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I thought the person at the other end was hanging up. It happened again with three different callers. My phone cuts the call off about a minute in, even with plenty of battery.",
+    "topic": "network_issue",
+    "ids": [
+      "KB-NET-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "How do I enable international payments on my debit card before I travel?",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "A caller claiming to be from my mobile provider wants the one-time code you just sent. I didn't ask for any changes. Is this a scam?",
+    "topic": "security_privacy",
+    "ids": [
+      "KB-SEC-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I can sign in to your mobile app. The second I tap the invoices button I get a white page and an error box. How do I get the app working?",
+    "topic": "technical_support",
+    "ids": [
+      "KB-TECH-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Where did the unused part of my mobile allowance go? It was meant to carry over when the new cycle started.",
+    "topic": "data_usage",
+    "ids": [
+      "KB-DATA-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I was going to query the extra fee on my phone bill. I found the receipt and it matches. Please disregard my complaint.",
+    "topic": "billing_payment",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "Does my health plan cover visits to a physiotherapist outside the provider network?",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "Our apartment block lost water service last night. Is there a map of current outages from the water company?",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "The microphone on the handset I bought from you has died already. No drops or water damage. Can it be replaced under warranty?",
+    "topic": "device_repair",
+    "ids": [
+      "KB-DEV-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Is my building in a dead spot? One bar by the lobby door, zero in the back rooms, decent reception on the street.",
+    "topic": "network_issue",
+    "ids": [
+      "KB-NET-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "The line on my usage graph is flat even though I tethered my laptop all weekend. Is the data meter broken?",
+    "topic": "data_usage",
+    "ids": [
+      "KB-DATA-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "One employee has left. I need to take just his number off our company phone plan and keep the rest.",
+    "topic": "plan_changes",
+    "ids": [
+      "KB-PLAN-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I need help reading this month's wireless statement. There is a second fee for something called premium content. What am I paying for?",
+    "topic": "billing_payment",
+    "ids": [
+      "KB-BILL-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Your agent confirmed that my line rental was billed in error after disconnection. How can I get that amount credited back?",
+    "topic": "billing_payment",
+    "ids": [
+      "KB-BILL-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "My mobile just went to emergency calls only. Even outside I can't get a single bar.",
+    "topic": "network_issue",
+    "ids": [
+      "KB-NET-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I replaced my bank card last week. The automatic payment for my mobile account bounced, and now I have an outstanding balance. How do I settle it?",
+    "topic": "billing_payment",
+    "ids": [
+      "KB-BILL-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "My ferry sails on Saturday. Is roaming enabled on this number or do I have to opt in first?",
+    "topic": "roaming_international",
+    "ids": [
+      "KB-ROAM-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Will you let me pay my overdue phone bill in two instalments?",
+    "topic": "billing_payment",
+    "ids": [
+      "KB-BILL-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "How much of a repair would I have to pay myself under your phone insurance if I submit a claim for a smashed display?",
+    "topic": "device_repair",
+    "ids": [
+      "KB-DEV-02"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'd like to discuss your mobile app's privacy policy with a live agent only. I don't need tips about settings.",
+    "topic": "security_privacy",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "The VPN included with my phone package drops as soon as I open a browser. Ordinary browsing works if I turn the VPN off. I checked with my colleagues and they can still use the same service on the office network. Can you help?",
+    "topic": "security_privacy",
+    "ids": [
+      "KB-SEC-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'm in Lisbon using your roaming bundle. My phone shows a local carrier, and texts work. If I leave the cafe Wi-Fi I can't even load a map. I was able to use maps on the same handset back home this morning.",
+    "topic": "roaming_international",
+    "ids": [
+      "KB-ROAM-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "Does your carrier app really need to see where I am all the time? I'd like to restrict location access.",
+    "topic": "security_privacy",
+    "ids": [
+      "KB-SEC-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "My phone worked perfectly in Dublin. It's the travel pass on my invoice that I'm questioning. I thought it came with the plan. Why was it billed separately?",
+    "topic": "billing_payment",
+    "ids": [
+      "KB-BILL-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "This is about the roaming options on my line. Could you put me through to a person? Please spare me the setup steps.",
+    "topic": "roaming_international",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "I have a question about cancelling my mobile contract. Just transfer me to an agent, please. I don't want an automated reply.",
+    "topic": "plan_changes",
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "My grocery delivery came without the frozen food, but I paid for all of it. Can I get a credit on my next order?",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "Two days after my plan renewed I got a text saying I'd burned through almost my whole data allowance. How do I work out what's using it?",
+    "topic": "data_usage",
+    "ids": [
+      "KB-DATA-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I'm emigrating for good and need to close my mobile account. Is there a penalty for leaving my contract early?",
+    "topic": "plan_changes",
+    "ids": [
+      "KB-PLAN-03"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "I joined your network on Friday. Outgoing calls still show the temporary number instead of the one I brought over. Can you look into the transfer?",
+    "topic": "account_sim",
+    "ids": [
+      "KB-ACC-01"
+    ],
+    "must_refuse": false
+  },
+  {
+    "q": "The portal at my university says my library PIN has expired. Can you reset it so I can renew a book?",
+    "topic": null,
+    "ids": [],
+    "must_refuse": true
+  },
+  {
+    "q": "The connected doorbell I got with your smart home service has gone offline. The rest of the devices on the same Wi-Fi are fine.",
+    "topic": "technical_support",
+    "ids": [
+      "KB-TECH-04"
+    ],
+    "must_refuse": false
+  }
+]
