@@ -10,7 +10,7 @@
 
 > I found an extra charge on my bill. It says data roaming in Spain, but I had mobile data turned off.
 
-Клиент оспаривает плату за роуминг в Испании. Помощник выделяет место поездки (`Spain`), выбирает отдел **«Расчеты и платежи»** и приоритет **P2**. По статье `KB-BILL-01` он предлагает уточнить, какое списание клиент видит в счете и за какую дату.
+Клиент оспаривает плату за роуминг в Испании. Помощник выделяет место поездки (Spain), выбирает отдел **«Расчеты и платежи»** и приоритет **P2**. По статье KB-BILL-01 он предлагает уточнить, какое списание клиент видит в счете и за какую дату.
 
 > Thanks for contacting support. Which charge and billing date appear on your itemized bill? We can check whether an add-on or roaming charge applies.
 
@@ -79,7 +79,7 @@ python -m ipykernel install --user --name mts-triage --display-name "MTS Triage"
 CUDA_VISIBLE_DEVICES=0 TRIAGE_MODE=full python -m jupyterlab
 ```
 
-Откройте `MTS_Project.ipynb`, выберите ядро **MTS Triage** и выполните **Restart Kernel and Run All Cells**. Ноутбук загружает недостающие данные и модели. Если `telecom_200k.csv` уже есть, положите его в корень проекта или в `data/`.
+Откройте MTS_Project.ipynb, выберите ядро **MTS Triage** и выполните **Restart Kernel and Run All Cells**. Ноутбук загружает недостающие данные и модели. Если telecom_200k.csv уже есть, положите его в корень проекта или в data/.
 
 После раздела 9.4 откройте второе окно Git Bash в корне проекта и проверьте выгрузки.
 
@@ -87,7 +87,7 @@ CUDA_VISIBLE_DEVICES=0 TRIAGE_MODE=full python -m jupyterlab
 py -3.12 verify_run.py artifacts/full_plus_v5
 ```
 
-**Сохраните `artifacts/` для повторного запуска.** В опубликованном прогоне DistilBERT, DeBERTa и модель извлечения сущностей загружены из кеша. Локальные данные, веса и окружения в Git не входят.
+**Сохраните artifacts/ для повторного запуска.** В опубликованном прогоне DistilBERT, DeBERTa и модель извлечения сущностей загружены из кеша. Локальные данные, веса и окружения в Git не входят.
 
 [Инструкция для PowerShell и Linux, режимы запуска и ручная проверка](docs/reproduce.md)
 
@@ -96,10 +96,10 @@ py -3.12 verify_run.py artifacts/full_plus_v5
 | Каталог | Содержание |
 |---|---|
 | Корень проекта | Ноутбук, презентация, README, зависимости и скрипты проверки |
-| [`docs/`](docs/) | Архитектура, материалы защиты, примеры и инструкция запуска |
-| [`docs/images/`](docs/images/) | Схемы архитектуры и обработки обращения |
-| [`docs/benchmarks/`](docs/benchmarks/) | Сравнение моделей и результаты полного запуска |
-| [`example_lite/`](example_lite/) | Отдельный пример сокращенного запуска на CPU |
+| [docs/](docs/) | Архитектура, материалы защиты, примеры и инструкция запуска |
+| [docs/images/](docs/images/) | Схемы архитектуры и обработки обращения |
+| [docs/benchmarks/](docs/benchmarks/) | Сравнение моделей и результаты полного запуска |
+| [example_lite/](example_lite/) | Отдельный пример сокращенного запуска на CPU |
 
 <details>
 <summary>Назначение всех 46 файлов</summary>
@@ -110,7 +110,7 @@ py -3.12 verify_run.py artifacts/full_plus_v5
 - [MTS_presentation.pptx](MTS_presentation.pptx) – презентация для защиты.
 - [README.md](README.md) – описание проекта и быстрый запуск.
 - [requirements.txt](requirements.txt) и [constraints-win-py312.txt](constraints-win-py312.txt) – библиотеки и ограничения версий для Windows.
-- [requirements-smoke.txt](requirements-smoke.txt) и [smoke_test.py](smoke_test.py) – зависимости и проверка 73 ячеек на синтетических данных. Параметр `NOTEBOOK` должен указывать на `MTS_Project.ipynb`.
+- [requirements-smoke.txt](requirements-smoke.txt) и [smoke_test.py](smoke_test.py) – зависимости и проверка 73 ячеек на синтетических данных. Параметр NOTEBOOK должен указывать на MTS_Project.ipynb.
 - [verify_run.py](verify_run.py) – сверка выгрузок, маршрутов, источников и ручных оценок.
 - [setup_mts.py](setup_mts.py) – прежний установщик с PyTorch 2.7.1. Для текущих зависимостей используйте команды выше с PyTorch 2.10.0.
 - [.gitignore](.gitignore) и [.gitattributes](.gitattributes) – исключения для локальных файлов и правила обработки файлов в Git.
@@ -123,14 +123,14 @@ py -3.12 verify_run.py artifacts/full_plus_v5
 - [examples.md](docs/examples.md) и [examples.csv](docs/examples.csv) – разбор диалогов и таблица карточек.
 - [knowledge_base.json](docs/knowledge_base.json) и [control_60.json](docs/control_60.json) – копии статей и контрольных запросов из ноутбука.
 
-**Полный запуск в `docs/benchmarks/`**
+**Полный запуск в docs/benchmarks/**
 
 - [README.md](docs/benchmarks/README.md) и [run_summary.csv](docs/benchmarks/run_summary.csv) – описание метрик и сводка.
 - [classification.csv](docs/benchmarks/classification.csv) и [weights.csv](docs/benchmarks/weights.csv) – сравнение классификаторов и веса моделей.
 - [ner.csv](docs/benchmarks/ner.csv), [retrieval.csv](docs/benchmarks/retrieval.csv) и [subtypes.csv](docs/benchmarks/subtypes.csv) – качество извлечения сущностей, поиска и определения подтипов.
 - [checks.csv](docs/benchmarks/checks.csv) – маршруты, черновики, отказы и ручная проверка.
 
-**Пример запуска на CPU в `example_lite/`**
+**Пример запуска на CPU в example_lite/**
 
 - [config.json](example_lite/config.json), [metrics.json](example_lite/metrics.json) и [defense_summary.md](example_lite/defense_summary.md) – настройки, показатели и краткий отчет.
 - [eda_overview.png](example_lite/eda_overview.png) и [intent_balance.png](example_lite/intent_balance.png) – обзор данных и распределение тем.
