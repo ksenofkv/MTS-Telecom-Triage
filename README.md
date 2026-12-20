@@ -2,7 +2,7 @@
 
 **Хакатон МИФИ × МТС · NLP Engineer · Intelligent Telecom Support Ticket Triage**
 
-[Ноутбук](MTS_Project.ipynb) · [Презентация PDF](docs/presentation.pdf) · [PowerPoint](MTS_presentation.pptx) · [Архитектура](docs/architecture.pdf) · [Запуск](#как-запустить) · [Файлы проекта](#структура-репозитория)
+[Ноутбук](MTS_Project.ipynb) · **[Видеозащита](https://disk.yandex.ru/i/2eQjpUX2HuSmTg)** · [Презентация PDF](docs/presentation.pdf) · [PowerPoint](MTS_presentation.pptx) · [Архитектура](docs/architecture.pdf) · [Запуск](#как-запустить) · [Файлы проекта](#структура-репозитория)
 
 Помощник читает переписку на английском языке, определяет срочность обращения и выбирает отдел. Если в базе знаний есть подходящая инструкция, оператор получает черновик ответа со ссылкой на статью. Решение об отправке остается за оператором.
 
